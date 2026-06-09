@@ -1,0 +1,15 @@
+{
+  "_사용법": "[ ] 부분만 내 항목 데이터로 채우세요. 모든 값은 PDF/자료에 있는 사실만. 채운 뒤 이 _사용법 줄은 지우세요.",
+  "set": "set01",
+  "domain": "[내 도메인: realestate / product / lecture / health ...]",
+  "source": "[입력 PDF·자료명 — 팩트 출처 명시]",
+  "tone": { "bg": "#0f2a45", "accent": "#ef674f", "text": "#ffffff", "_팁": "색은 브랜드/카테고리에 맞게. bg=배경, accent=배지·강조, text=글자" },
+  "watermark": "[내 핸들 @____]",
+  "cards": [
+    { "role": "cover",  "badge": "[키워드 배지]", "title": "[핵심 셀링 한 줄]", "lines": ["[보조 한 줄]", "[보조 한 줄]"] },
+    { "role": "info_a", "title": "[정보A 제목: 위치/대상]", "lines": ["[사실]", "[사실]"] },
+    { "role": "info_b", "title": "[정보B 제목: 스펙/구성]", "lines": ["[사실]", "[사실]"] },
+    { "role": "info_c", "title": "[정보C 제목: 가격/조건]", "lines": ["[사실]", "[사실]", "[사실]"] },
+    { "role": "cta",    "title": "문의는 프로필 DM", "lines": ["[행동 유도 한 줄]"] }
+  ]
+}

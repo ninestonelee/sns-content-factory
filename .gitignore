@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# 작업 부산물 (배포 제외) — 예시는 teaching/04_완성예시에 별도 보관
+_samples/
+_inbox/
+
+# 대용량 미디어
+*.mp4
+*.mov
+output/
+
+# 시크릿 (혹시라도)
+.env
+.env.*
+*secret*
+*credentials*
