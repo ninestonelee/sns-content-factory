@@ -71,4 +71,13 @@ description: >
 새 자료 유형은 `domain.yaml` 1개만 정의(fields·select_rules·card_mapping·tone·guardrails). 엔진·틀은 그대로.
 
 ## 📤 발행 (선택)
-Supabase Storage 호스팅 → Buffer MCP(IG 캐러셀/Threads/TikTok). 즉시 또는 예약.
+- **버퍼 CLI** (권장 · cron/배치 가능): `scripts/buffer_cli.py` — 토큰 SSOT(`~/.env.central` `BUFFER_API_KEY`) 로드 → Buffer MCP 서버(`mcp.buffer.com/mcp`) JSON-RPC 직접 호출. 토큰 노출 0.
+  ```bash
+  source ~/.env.central/load.sh
+  python3 scripts/buffer_cli.py channels                          # 채널 ID 확인
+  python3 scripts/buffer_cli.py post --channel <id> --text "..." --draft   # 초안(안전 테스트)
+  python3 scripts/buffer_cli.py post --channel <id> --text "..." --at 2026-06-16T09:00:00+09:00   # 예약
+  python3 scripts/buffer_cli.py post --channel <id> --text "..." --now     # 즉시
+  ```
+- 이미지(카드뉴스)는 Supabase Storage 호스팅 후 assets로 첨부. IG 캐러셀/Threads/TikTok.
+- MCP(대화형)는 병행 가능하나, **자동 발행은 CLI**가 정석(MCP는 cron 불가).
