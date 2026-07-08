@@ -73,12 +73,17 @@ def cmd_channels(a):
 def cmd_post(a):
     # 실제 스키마: required channelId, schedulingType / mode: addToQueue|shareNow / dueAt 예약
     args = {"channelId": a.channel, "schedulingType": "automatic", "text": a.text}
+    if getattr(a, "video", None):
+        args["assets"] = [{"video": {"url": a.video}}]   # 영상 공개 direct URL
+    if getattr(a, "reel", False):                        # 인스타 릴스 (type+피드공유 필수)
+        args["metadata"] = {"instagram": {"type": "reel", "shouldShareToFeed": True}}
     if a.draft:
         args["saveToDraft"] = True                 # 초안(안전 테스트용)
     elif a.now:
         args["mode"] = "shareNow"                  # 즉시 발행
     elif a.at:
-        args["dueAt"] = a.at                        # 특정 시각 예약(ISO8601+09:00)
+        args["mode"] = "customScheduled"            # 특정 시각 예약
+        args["dueAt"] = a.at                        # ISO8601+09:00
     else:
         args["mode"] = "addToQueue"                # 기본: Buffer 큐
     print(json.dumps(tool("create_post", args), ensure_ascii=False, indent=2)[:1500])
@@ -94,6 +99,8 @@ def main():
     pp.add_argument("--at", help="예약 시각 ISO8601+09:00")
     pp.add_argument("--now", action="store_true", help="즉시 발행 (shareNow)")
     pp.add_argument("--draft", action="store_true", help="초안 저장 (안전 테스트)")
+    pp.add_argument("--video", help="영상 공개 direct URL (assets 첨부)")
+    pp.add_argument("--reel", action="store_true", help="인스타 릴스로 발행")
     a = p.parse_args()
     {"account": cmd_account, "channels": cmd_channels, "post": cmd_post}[a.cmd](a)
 
