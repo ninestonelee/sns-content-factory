@@ -21,3 +21,6 @@ output/
 .env.*
 *secret*
 *credentials*
+
+# 비공개 참조 자산 (상용/개인 자료 — public repo 배포 금지)
+skill/sns-content-factory/reference/쇼핑쇼츠_후킹멘트_1000.md
